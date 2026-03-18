@@ -6,6 +6,7 @@ import numpy as np
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from supabase import create_client
 
 load_dotenv()
 
@@ -16,7 +17,10 @@ app = FastAPI(title="PulseBoard API", version="1.0.0")
 #middleware pour front, enleve stv 
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
-#constants, j'ai pas les cles api je vais les mettre a la fin quand on revise le projet mercredi
+#constants
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_KEY = os.getenv("SUPABASE_KEY")
+db = create_client(SUPABASE_URL, SUPABASE_KEY)
 
 OWM    = os.getenv("OPENWEATHER_API_KEY")
 AGENDA = os.getenv("OPENAGENDA_API_KEY")
@@ -271,5 +275,3 @@ async def get_predict(city: str):
         "model":            "scikit-learn" if MODEL else "fallback",
         "updated_at":       datetime.utcnow().isoformat(),
     }
-
-# ca ma pris un peut de temps et j'ai presque tout change, sorry
